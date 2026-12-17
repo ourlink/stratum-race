@@ -50,3 +50,6 @@ frontend/public/api/
 
 # execution data
 data/
+
+# Agent investigation reports and scratch output (never commit)
+.agents/

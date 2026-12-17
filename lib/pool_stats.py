@@ -91,8 +91,8 @@ def parse_blitzpool(data: dict) -> dict:
     return {
         "hashrate_value": hr,
         "hashrate_formatted": format_hashrate(hr),
-        "active_users": data.get("totalMiners"),
-        "active_workers": None,
+        "active_users": None,
+        "active_workers": data.get("totalMiners"),
         "pool_fee": data.get("fee"),
         "miner_types": None,
     }
@@ -200,15 +200,15 @@ def parse_ocean(raw: str) -> dict:
         "miner_types": None,
     }
 def parse_solopool(data: dict) -> dict:
-
-    pool = data.get("pool", {})
-    header = pool.get("pool_header", {})
-    hr = pool.get("total_hashrate1h", pool.get("total_hashrate5m", 0))
+    hr_str = data.get("hashrate5m", "0")
+    hr = parse_ck_hashrate(str(hr_str))
+    # workers is omitted: the API reports ~12k workers against ~100 users
+    # (~120 per user), which counts stratum connections rather than devices.
     return {
         "hashrate_value": hr,
         "hashrate_formatted": format_hashrate(hr),
-        "active_users": header.get("active_users"),
-        "active_workers": header.get("active_workers"),
+        "active_users": data.get("active_users"),
+        "active_workers": None,
         "pool_fee": None,
         "miner_types": None,
     }
@@ -266,6 +266,37 @@ def parse_spiderpool(data: dict) -> dict:
         "pool_fee": None,
         "miner_types": None,
     }
+def parse_helios(data: dict) -> dict:
+    btc = data.get("btc", {})
+    hr = btc.get("hashrate_5m", 0)
+    fee_str = btc.get("fee")
+    try:
+        fee = float(fee_str) if fee_str is not None else None
+    except (ValueError, TypeError):
+        fee = None
+    return {
+        "hashrate_value": hr,
+        "hashrate_formatted": format_hashrate(hr),
+        "active_users": btc.get("users"),
+        "active_workers": btc.get("workers"),
+        "pool_fee": fee,
+        "miner_types": None,
+    }
+def parse_chauffagistes(data: dict) -> dict:
+    """Les Chauffagistes /v1/pool: ckpool pool.status wrapped as nested JSON."""
+    runtime = data.get("runtime", {})
+    hashrates = data.get("hashrates", {})
+    hr_str = hashrates.get("hashrate1hr", hashrates.get("hashrate5m", "0"))
+    hr = parse_ck_hashrate(hr_str)
+    return {
+        "hashrate_value": hr,
+        "hashrate_formatted": format_hashrate(hr),
+        "active_users": runtime.get("Users"),
+        "active_workers": runtime.get("Workers"),
+        "pool_fee": None,
+        "miner_types": None,
+    }
+
 PARSERS = {
     "atlaspool": lambda raw: parse_atlaspool(json.loads(raw)),
     "ckpool": parse_ckpool,  # takes raw string (multi-line)
@@ -283,6 +314,8 @@ PARSERS = {
     "parasite": lambda raw: parse_parasite(json.loads(raw)),
     "antpool": lambda raw: parse_antpool(json.loads(raw)),
     "spiderpool": lambda raw: parse_spiderpool(json.loads(raw)),
+    "helios": lambda raw: parse_helios(json.loads(raw)),
+    "chauffagistes": lambda raw: parse_chauffagistes(json.loads(raw)),
 }
 def fetch_pool_stats(url: str, api_type: str) -> dict:
 
