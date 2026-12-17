@@ -473,16 +473,16 @@
       "notes": "Standard SOLO Mining Pool",
       "notes_url": "https://mintsolo.com/getting-started/",
       "first_added_utc": "2026-08-01T00:00:00Z",
-      "tagline": "MintSolo Mining Platform",
-      "description": "MintSolo provides dedicated Bitcoin solo mining with physical servers in Europe, the United States, and Asia. (more details to come)",
+      "tagline": "Global Solo Mining with Intelligent Geo-Routing",
+      "description": "MintSolo is a global, non-custodial solo mining platform supporting both anonymous mining without registration and optional registered accounts with enhanced monitoring and analytics. Built on GoSlimStratum (GSS), MintSolo supports Stratum V1/V2, multiple SHA-256 cryptocurrencies, and a transparent 1% mining fee.",
       "founded": "2025",
-      "payout_method": "Direct coinbase (non-custodial).",
-      "geographic_presence": "Global with nodes in North America, Europe, and Asia",
+      "payout_method": "Direct coinbase (non-custodial). 99% of block reward paid directly to the miner's wallet address.",
+      "geographic_presence": "Dedicated physical servers across North America, Europe, and Asia. Intelligent Geo-Routing automatically directs miners to geographically appropriate regional infrastructure through a single global Stratum endpoint, minimizing latency and simplifying worldwide connectivity.",
       "fees": {
         "Solo": 1.0
       },
       "software": {
-        "stratum": "GSS",
+        "stratum": "GoSlimStratum (GSS) | Custom Frontend",
         "bitcoin": null
       },
       "stats_api": "https://mintsolo.com/api/pool-stats?symbol=BTC",
