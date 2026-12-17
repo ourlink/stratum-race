@@ -47,6 +47,7 @@ export/
 
 # Local dev mock data (never commit)
 frontend/public/api/
+frontend/dist/assets/
 
 # execution data
 data/
