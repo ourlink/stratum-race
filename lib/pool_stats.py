@@ -212,6 +212,19 @@ def parse_solopool(data: dict) -> dict:
         "pool_fee": None,
         "miner_types": None,
     }
+def parse_mintsolo(data: dict) -> dict:
+
+    pool = data.get("pool",{})
+    config = data.get("config",{})
+    hr = pool.get("totalHashRate",0)
+    return {
+        "hashrate_value": hr,
+        "hashrate_formatted": format_hashrate(hr),
+        "active_users": pool.get("totalMiners"),
+        "active_workers": pool.get("totalWorkers"),
+        "pool_fee": None,
+        "miner_types": None,
+    }
 def parse_parasite(data: dict) -> dict:
 
     return {
@@ -266,6 +279,7 @@ PARSERS = {
     "solohash": lambda raw: parse_solohash(json.loads(raw)),
     "ocean": parse_ocean,  # takes raw string (CSV)
     "solopool": lambda raw: parse_solopool(json.loads(raw)),
+    "mintsolo": lambda raw: parse_mintsolo(json.loads(raw)),
     "parasite": lambda raw: parse_parasite(json.loads(raw)),
     "antpool": lambda raw: parse_antpool(json.loads(raw)),
     "spiderpool": lambda raw: parse_spiderpool(json.loads(raw)),

@@ -483,6 +483,51 @@
       ]
     },
     {
+      "name": "mintsolo",
+      "display_name": "MintSolo",
+      "host": "stratum.mintsolo.com",
+      "port": 3333,
+      "operator": "Mintsolo",
+      "pool_type": "solo",
+      "groups": [
+        "all",
+        "americas"
+      ],
+      "payout_type": "Solo",
+      "fee_pct": 1,
+      "website_url": "https://mintsolo.com/",
+      "location": "Global",
+      "stratum_endpoints": [
+        {
+          "host": "stratum.mintsolo.com",
+          "port": 3333
+        }
+      ],
+      "features": {
+        "tls": false,
+        "lightning": false,
+        "tor": false,
+        "sv2": true
+      },
+      "notes": "Standard SOLO Mining Pool",
+      "notes_url": "https://mintsolo.com/getting-started/",
+      "first_added_utc": "2026-08-01T00:00:00Z",
+      "tagline": "MintSolo Mining Platform",
+      "description": "MintSolo provides dedicated Bitcoin solo mining with physical servers in Europe, the United States, and Asia. (more details to come)",
+      "founded": "2025",
+      "payout_method": "Direct coinbase (non-custodial).",
+      "geographic_presence": "Global with nodes in North America, Europe, and Asia",
+      "fees": {
+        "Solo": 1.0
+      },
+      "software": {
+        "stratum": "GSS",
+        "bitcoin": null
+      },
+      "stats_api": "https://mintsolo.com/api/pool-stats?symbol=BTC",
+      "stats_api_type": "mintsolo"
+    },
+    {
       "name": "parasite",
       "display_name": "Parasite",
       "host": "parasite.wtf",

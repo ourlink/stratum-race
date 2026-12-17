@@ -54,6 +54,7 @@ DEFAULT_POOLS: List[Tuple[str, str, int]] = [
     ("solofury",     "btc.solofury.com",           6060),
     ("solo_cat",     "solo.cat",                   3333),
     ("helios",       "btc.heliospool.com",         3333),
+    ("mintsolo",     "stratum.mintsolo.com",       3333),
     ("solopool_com", "stratum.solopool.com",       3333),
     ("us_solohash",  "solo-ca.solohash.co.uk",     3333),
     ("braiins_solo", "solo.stratum.braiins.com",   3333),
