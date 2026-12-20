@@ -518,6 +518,11 @@
         {
           "host": "stratum.mintsolo.com",
           "port": 3333
+        },
+        {
+          "host": "stratum.mintsolo.com",
+          "port": 23333,
+          "label": "Stratum V2"
         }
       ],
       "features": {
@@ -528,7 +533,7 @@
       },
       "notes": "Standard SOLO Mining Pool",
       "notes_url": "https://mintsolo.com/getting-started/",
-      "first_added_utc": "2026-08-01T00:00:00Z",
+      "first_added_utc": "2026-12-18T00:00:00Z",
       "tagline": "Global Solo Mining with Intelligent Geo-Routing",
       "description": "MintSolo is a global, non-custodial solo mining platform supporting both anonymous mining without registration and optional registered accounts with enhanced monitoring and analytics. Built on GoSlimStratum (GSS), MintSolo supports Stratum V1/V2, multiple SHA-256 cryptocurrencies, and a transparent 1% mining fee.",
       "founded": "2025",
@@ -539,7 +544,7 @@
       },
       "software": {
         "stratum": "GoSlimStratum (GSS) | Custom Frontend",
-        "bitcoin": null
+        "bitcoin": "Bitcoin Core"
       },
       "stats_api": "https://mintsolo.com/api/pool-stats?symbol=BTC",
       "stats_api_type": "mintsolo"
