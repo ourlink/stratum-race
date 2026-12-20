@@ -93,6 +93,34 @@
         </ul>
       </section>
 
+      <section id="open-source" class="about-section">
+        <h2>Open Source Pools</h2>
+        <p class="os-tagline"><em>Performance is measurable. Transparency makes it meaningful.</em></p>
+        <p>
+          Pools highlighted in green and marked <span class="os-chip-sample">OPEN SOURCE</span>
+          publicly release their stratum server software. Each one's pool page links to its
+          source code.
+        </p>
+        <p>
+          Bitcoin is built on the principle of "don't trust, verify." Open source extends that
+          principle to mining pools, enabling independent review and helping miners make more
+          informed decisions about where they direct their hashrate.
+        </p>
+        <p>
+          Competition among mining pools drives innovation in latency and performance. Open
+          source allows the community to examine how these gains are achieved and whether they
+          come at the expense of security or reliability.
+        </p>
+        <p>
+          StratumRace measures every pool equally, open source or otherwise. The designation
+          recognizes transparency, not a performance advantage or security certification.
+        </p>
+        <p>
+          Pool operators can request the designation by opening an issue on our
+          <a href="https://github.com/proofofmike/stratum-race/issues" target="_blank" rel="noopener">GitHub repository</a>
+          with a link to the stratum server code their pool runs.
+        </p>
+      </section>
       <section class="about-section">
         <h2>For Pool Operators</h2>
         <p>
@@ -149,6 +177,18 @@
           <a href="https://github.com/proofofmike/stratum-race" target="_blank" rel="noopener">GitHub</a>.
           Anyone can review the code, verify the methodology, contribute improvements, or run
           their own instance.
+        </p>
+      </section>
+      <section class="about-section">
+        <h2>About This Project</h2>
+        <p>
+          StratumRace is a hobby project. Its goal is an apples-to-apples comparison: every
+          pool is measured the same way, from the same vantage points, by the same collector.
+        </p>
+        <p>
+          The site's operator,
+          <a href="https://x.com/proofofmike" target="_blank" rel="noopener">ProofOfMike</a>,
+          has final say on how StratumRace is run and which pools are included.
         </p>
       </section>
     </article>
@@ -216,6 +256,21 @@
   color: var(--accent);
 }
 
+.os-tagline {
+  color: var(--text-secondary);
+}
+.os-chip-sample {
+  display: inline-block;
+  padding: 0 0.45rem;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--success);
+  background: rgba(52, 211, 153, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  border-radius: 999px;
+  vertical-align: 0.1em;
+}
 .about-section a {
   color: var(--accent);
   text-decoration: none;
